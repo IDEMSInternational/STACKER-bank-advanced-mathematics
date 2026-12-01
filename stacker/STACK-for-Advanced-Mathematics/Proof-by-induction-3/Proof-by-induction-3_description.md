@@ -1,0 +1,9 @@
+GOAL: The student completes the blanks of an induction proof that n! > n^2 for all integers n >= 4.
+DESCRIPTION: The student is given a proof template with nine blanks. In the base case they enter the value of 4! and of n^2 at n = 4, then choose whether P(4) is true. In the induction step they write (k+1)! as k!*(k+1) and bound it below by k^2*(k+1); fill in the chain k^2 = k*k > 2k > k+1; type the inequality obtained by multiplying by k+1, k^2(k+1) > (k+1)^2; and choose whether P(k+1) is true. Seven boxes take algebraic expressions (one an inequality) and two are true/false choices, with syntax hints such as "(?!)*(?)" and "? > ?".
+STRUCTURE: All blanks are shown together and each PRT marks its own blanks: `prt1` marks `ans1` and `ans2`, `prt3` marks `ans3`, `prt4` marks `ans4` and `ans5`, `prt4a` marks `ans5a` and `ans5c`, `prt4b` marks `ans5b`, `prt5` marks `ans6`. No blank is marked from another blank's answer.
+RANDOMIZATION: None: the values are fixed.
+ANSWER TESTS: All blanks use algebraic equivalence with the teacher's answer: `ans1` 24; `ans2` 4; `ans3` true; `ans4` (k!)*(k+1); `ans5` k^2*(k+1); `ans5a` 2k; `ans5c` k+1; `ans5b` the inequality k^2(k+1) > (k+1)^2; `ans6` true.
+FEEDBACK: No mistake gets its own feedback text. `prt4` gives 0.5 for each of its two blanks independently. `prt1` gives 0.5 for `ans1` and checks `ans2` only when `ans1` is right; `prt4a` does the same for `ans5a` and `ans5c`. The other PRTs give 1 or 0. A worked solution in the general feedback runs through the whole proof.
+KEYWORDS: mathematical induction; factorials; squares; chaining inequalities; multiplying by a positive number, induction, factorial, square, inequality, base case 4, inductive step, proof
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Integration of simple functions 10</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Consider the following statement and its proof.</p>
+<p>Let \((X,\mathcal{M})\) be a  measurable space, \(\mu\) a measure on \(X\), \(\phi\) be a  non-negative simple function and \(c\) a non-negative real number. Then:
+(a)  \(\int_{X}c\phi d\mu=c\int_{X}\phi d\mu\) and <br>
+(b) If \(A\) and \(B\) are disjoint measurable sets then  \(\int_{A\cup B}\phi d\mu=\int_{A}\phi d\mu+\int_{B}\phi d\mu\)</p>
+<p>Proof:</p>
+<ol>
+<li>Recall that if \(\phi\) is a simple function, then it has a canonical representation \(\phi=\sum_{k=1}^{n}a_{k}\chi_{E_{k}}\) where for each \(k\), \(E_{k}\in\mathcal{M}\) and \(a_{k}\) are non-negative real numbers.</li>
+<li>The Lebesgue integral of simple function \(\phi\) with respect to the measure \(\mu\) is defined by \[\int_{X}\phi d\mu = \sum_{k=1}^{n}a_{k}\mu(E_{k}).\]</li>
+<li>(a) If \(c=0\) then \(c\phi\) vanishes identically and hence \(\int_{X}c\phi d\mu=c\int_{X}\phi d\mu\).</li>
+<li>Now suppose \(c>0\), then \[\int_{X}c\phi d\mu = \sum_{k=1}^{n}ca_{k}\mu(E_{k}),\]</li>
+<li>Using distributive properties of real numbers, \[\sum_{k=1}^{n}ca_{k}\mu(E_{k}) = c\sum_{k=1}^{n}a_{k}\mu(E_{k}).\]</li>
+<li>and using the definition of the integral of simple functions, \[\int_{X}c\phi d\mu = c\int_{X}\phi d\mu.\]</li>
+<li>(b) Let \(A\) and \(B\) be disjoint measurable subsets of \(X\). Then we have to show that \[\int_{A\cup B}\phi d\mu=\int_{X}\chi_{A\cup B}\phi d\mu\]</li>
+<li>From the canonical representation of simple functions, \[\chi_{A\cup B}\phi= \sum_{k=1}^{n}a_{k}\chi_{E_{k}}\chi_{A\cup B}=\sum_{k=1}^{n}a_{k}\chi_{E_{k}\cap(A\cup B)}\]</li>
+<li>And the right hand side of the equation in step (8) is equal to \[\chi_{A\cup B}\phi= \sum_{k=1}^{n}a_{k}\chi_{(E_{k}\cap A)\cup (E_{k}\cap B)}\]</li>
+<li>The integral in step (7) now becomes \[\int_{A\cup B}\phi d\mu=\sum_{k=1}^{n}a_{k}\mu\left((E_{k}\cap A)\cup (E_{k}\cap B)\right)\]</li>
+<li>By the additive property of the measure, the right hand side in step (10) becomes \[\int_{A\cup B}\phi d\mu=\sum_{k=1}^{n}a_{k}\left(\mu(E_{k}\cap A)+\mu(E_{k}\cap B)\right)\]</li>
+<li>Since the sums are finite, \[\int_{A\cup B}\phi d\mu=\sum_{k=1}^{n}a_{k}\mu(E_{k}\cup A)+\sum_{k=1}^{n}a_{k}\mu(E_{k}\cup B)\]</li>
+<li>and finally by the definition of the integral of simple functions \[\int_{A\cup B}\phi d\mu=\int_{A}\phi d\mu+\int_{ B}\phi d\mu.\]</li>
+</ol>
+<p>Is this proof correct? If yes, enter 0 below. If not, enter the number of the first step containing a flawed argument.</p>
+
+<p>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>
+<p>Please add a short note explaining your answer:</p>
+<p>[[input:ans2]] [[validation:ans2]] </p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>Substitutions: ['measure', 'mon'], Mistakes: []</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>string</type>
+      <tans><![CDATA["0"]]></tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>notes</type>
+      <tans>asdasdasds</tans>
+      <boxsize>25</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans><![CDATA["0"]]></tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text>Yes, this proof is correct.</text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ALT1_ANS1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text>FEEDBACK_ALT1</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ALT2_ANS1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text>FEEDBACK_ALT2</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>No, this proof in fact is correct.</text>
+        </falsefeedback>
+      </node>
+    </prt>
+  </question>
+</quiz>

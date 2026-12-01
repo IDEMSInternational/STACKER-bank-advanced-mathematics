@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Inequality</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Show that \({@expr_lin@} \leq {@expr_pow@}\) for all integers \(n \geq {@base@}\).</p><p>[[input:ans1]] [[validation:ans1]]</p>
+
+Let \(a_n = {@expr_lin@}\) and \(p_n = {@expr_pow@}\).
+
+We proceed by induction.
+
+Base case: For \(n = {@base@}\), we have \(a_{@base@} = {@base_lin@}\) and \(p_{@base@} = {@base_pow@}\) and therefore \(a_{@base@} \leq p_{@base@} \) .
+
+Step: Assume that  \(a_n \leq p_n \). We need to show that it follows that \(a_{n+1} \leq p_{n+1} \)
+
+We have \[a_{n+1} =  {@expr_lin1@} = ({@expr_lin@}) + {@diffr_lin@} = a_n + {@diffr_lin@} \]
+Now by the induction hypothesis, we have \(a_n \leq p_n \).
+Continuing from above, we get \[a_{n+1} = a_n + {@diffr_lin@}  \leq p_n + {@diffr_lin@} = {@expr_pow@} + {@diffr_lin@} \] .
+Now notice that for \(n = {@base@}\) we have \({@diffr_lin@} \leq {@base_pow@} = {@base_pow_nonsimp@}\). As {@expr_pow@} only keeps increasing as \(n\) increases, we also have that \({@diffr_lin@} \leq {@expr_pow@}\) for all  \(n \geq {@base@}\).
+We use this information to continue, and we get \[a_{n+1} = {@expr_pow@} + {@diffr_lin@} \leq {@expr_pow@} + {@expr_pow@} = {@expr_pow1@} = p_{n+1} \] .
+This concludes the induction step.]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2020070100</text>
+    </stackversion>
+    <questionvariables>
+      <text>expressions: [[4*n+1, 2^(n+1), 3], 
+[6*n-1, 2^(n+1), 4], 
+[7*n+1, 2^(n+1), 4], 
+[8*n-2, 2^(n+1), 4], 
+[6*n-5, 2^(n-0), 5], 
+[8*n+1, 2^(n+1), 5], 
+[5*n+0, 2^(n-1), 6], 
+[7*n-1, 2^(n-0), 6], 
+[8*n-2, 2^(n-0), 6], 
+[4*n-4, 2^(n-2), 7], 
+[7*n-3, 2^(n-1), 7], 
+[3*n-4, 2^(n-3), 8], 
+[4*n-3, 2^(n-3), 8], 
+[5*n+0, 2^(n-3), 9], 
+[7*n-5, 2^(n-3), 9], 
+[8*n+0, 2^(n-3), 10], 
+[8*n-4, 2^(n-3), 10]]
+expression: rand(expressions);
+expr_lin: expression[1];
+expr_pow: expression[2];
+expr_lin1: ev(expr_lin, n=n+1);
+expr_pow1: ev(expr_pow, n=n+1);
+diffr_lin: expand(expr_lin1-expr_lin);
+base: expression[3];
+base_lin: ev(expr_lin, n=base);
+base_pow: ev(expr_pow, n=base);
+simp:false;
+base_pow_nonsimp: ev(expr_pow, n=base);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text>[[feedback:prt1]]</text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>\({@expr_lin@} \leq {@expr_pow@}\) for all \(n \geq {@base@}\)</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>0</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>0</sans>
+        <tans>0</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1.0000000</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+  </question>
+</quiz>

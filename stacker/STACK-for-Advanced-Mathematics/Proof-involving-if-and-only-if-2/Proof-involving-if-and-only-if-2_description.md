@@ -1,0 +1,9 @@
+GOAL: The student completes a proof that a ≡ b mod r if and only if a ≡ b mod p and a ≡ b mod q, where r = pq, and then answers questions about how the proof is built.
+DESCRIPTION: The proposition is stated with numbers, for example "a ≡ b mod 15 if and only if a ≡ b mod 3 and a ≡ b mod 5", with a note explaining congruence. The proof has steps a to h with five blanks, each a dropdown of sentences: writing r | (a - b) as rk = (a - b); concluding that a - b is divisible by both p and q; writing a - b = p·p' = q·q'; "(a - b) is even, so q is even as well"; and a - b = q·q = r·k. Then come comprehension questions: the type of proof (dropdown), the meanings of congruence modulo c (checkbox, two right), and, as checkboxes of steps, the steps proving each direction (d to h for the reverse direction, a to c for the forward one).
+STRUCTURE: Nine inputs, all shown together, each marked by its own PRT (`prt1` to `prt9`). No input is marked from another one.
+RANDOMIZATION: `p` is drawn from 2, 3, 7 and `q` from 4, 5; `r` = p*q. The order of the options in each dropdown is shuffled. There is no condition on the draw, and in particular none that p and q be coprime.
+ANSWER TESTS: Each dropdown is compared with its correct option (`mcq_correct`). Each checkbox must be exactly its set of true options: for congruence, "c divides (a - b)" and "(a - b) = c.k"; for the reverse direction, steps d, e, f, g and h; for the forward direction, steps a, b and c.
+FEEDBACK: Each PRT gives 1 for the right choice and 0 otherwise. No mistake gets its own feedback text. The general feedback is a worked solution with the proof completed and the comprehension answers.
+KEYWORDS: congruence modulo n, divisibility, integer multiples, parity, biconditional proof, congruence, modular arithmetic, modulo, divisibility, if and only if, biconditional, proof comprehension
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

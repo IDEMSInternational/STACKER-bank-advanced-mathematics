@@ -1,0 +1,9 @@
+GOAL: The student assembles a bijective proof of the identity C(n, r) = C(n, n − r) by picking its three sentences in order.
+DESCRIPTION: The theorem "for nonnegative integers n and r with r ≤ n, C(n, r) = C(n, n − r)" is stated, with a note that the complement of A is written B. The proof is three blanks in a row, each a dropdown offering the same six sentences: the opening "we will use a bijective proof…", the claim that sending a subset A of an n-element set S to B pairs the r-element subsets with the (n − r)-element subsets, and the conclusion that a bijection between finite sets means equal sizes. The distractors replace n − r with n + r or say the two sets "do not have the same number of elements". The student picks the opening sentence in box 1, the complement map in box 2 and the conclusion in box 3.
+STRUCTURE: Three independent dropdowns shown together, each with its own tree (`prt1`, `prt2`, `prt3`), each worth 1 mark. Nothing is marked from another box.
+RANDOMIZATION: Only the order of the six sentences in each dropdown is shuffled (`ta1`, `ta2`, `ta3`); the content is fixed.
+ANSWER TESTS: Box 1: the "we will use a bijective proof" sentence. Box 2: the complement-map sentence with n − r. Box 3: the "must have the same number of elements" sentence. Each must be exactly the listed right option.
+FEEDBACK: Right or wrong only, no messages for particular mistakes; penalty 0.1 per retry. The worked solution afterwards writes out the three-sentence proof in order.
+KEYWORDS: binomial coefficients, subsets, complements, bijections, counting finite sets, combinatorial proof, bijective proof, binomial coefficient, combinations, complement, subsets, combinatorics, symmetry, counting
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Measurable function</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<br> Is the following statement true or false?
+<br> If \(f: {@interval@} \longrightarrow \mathbb{R} \) is a continuous function \(a.e\) then \(f\) is measurable. [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]
+<br><button id="btn1yes" type="button" style="font-size:16px" onclick="reveal('1');">Continue</button>
+<div id="input1" style="display:none;">[[input:ans_yn1]] [[validation:ans_yn1]]</div>
+<div id="example1" style="display:none;">
+<br>Hint: \(m\) denotes the Lebesgue measure.
+<br> Let \( E \subset  {@interval@} \) be the set of points where \(f\) is discontinuous. We have [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]
+<br> The restriction of \(f\) to \(E^{c}= {@interval@} \backslash E \) is [[input:ans3]], hence for any open set \(U \subset \mathbb{R} \) its preimage \(f^{-1}(U) \cap E^{c}\) is [[input:ans4]] in \(E^{c}\),  [[validation:ans3]]  [[validation:ans4]] [[feedback:prtA]]
+<br> therefore  \(f^{-1}(U) = (V \cap E^{c}) \cap B \) for some open set \(V \subset {@interval@}\) and some subset \( B \subset E\).
+<br> Any subset of the null set  \(E\) is measurable, hence \(f^{-1}(U)\) is [[input:ans5]] [[validation:ans5]] [[feedback:prt5]]
+</div>
+
+<script>
+    function reveal(s) {
+        document.querySelector("#input" + s).querySelector("input").value = "true";
+        document.querySelector("#example" + s).style.display = "block";
+        document.querySelector("#btn" + s + "yes").style["font-size"] = "24px";
+        document.querySelector("#btn" + s + "no").style["font-size"] = "16px";
+    }
+
+    function hide(s) {
+        document.querySelector("#input" + s).querySelector("input").value = "false";
+        document.querySelector("#example" + s).style.display = "none";
+        document.querySelector("#btn" + s + "yes").style["font-size"] = "16px";
+        document.querySelector("#btn" + s + "no").style["font-size"] = "24px";
+    }
+</script>
+
+<script>
+    window.onload = function() {
+        for (const s of ['1', '2']) {
+            if (document.querySelector("#input" + s).querySelector("input").value == "true") {
+                reveal(s);
+            } else if (document.querySelector("#input" + s).querySelector("input").value == "false") {
+                hide(s)
+            }
+        }
+    };
+</script>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><b>Worked solution</b></p>
+<br> Is the following statement true or false?
+<br> If \(f: {@interval@} \longrightarrow \mathbb{R} \) is a continuous function \(a.e\) then \(f\) is measurable.
+<br> True. Let \( E \subset {@interval@}\) be the set of points where \(f\) is discontinuous. We have \({@ta2@}\)
+<br> The restriction of \(f\) to \(E^{c}= {@interval@} \backslash E \) is {@mcq_correct(ta3)[1]@}, hence for any open set \(U \subset \mathbb{R} \) its preimage \(f^{-1}(U) \cap E^{c}\) is  {@mcq_correct(ta4)[1]@} in \(E^{c}\),  
+<br> therefore  \(f^{-1}(U) = (V \cap E^{c}) \cap B \) for some open set \(V \subset {@interval@}\) and some subset \( B \subset E\).
+<br> Any subset of the null set  \(E\) is measurable, hence \(f^{-1}(U)\) is  {@mcq_correct(ta5)[1]@}.]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[ta_yn1: true;
+a: 0;
+b: 1;
+interval: cc(a,b);
+ta1: random_permutation([["True", true],["False", false]]);
+ta2: m(E)=0;
+ta3: random_permutation([["continuous", true],["discontinuous", false]]);
+ta4: random_permutation([["open", true],["closed", false]]);
+ta5: random_permutation([["a measurable set", true],["not a measurable set ", false]]);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<br> If \(f: {@interval@} \longrightarrow \mathbb{R} \) is a continuous function \(a.e\) then \(f\) is measurable.
+<br> True. Let \( E \subset {@interval@}\) be the set of points where \(f\) is discontinuous. We have \({@ta2@}\)
+<br> The restriction of \(f\) to \(E^{c}= {@interval@} \backslash E \) is {@mcq_correct(ta3)[1]@}, hence for any open set \(U \subset \mathbb{R} \) its preimage \(f^{-1}(U) \cap E^{c}\) is {@mcq_correct(ta4)[1]@} in \(E^{c}\),  
+<br> therefore  \(f^{-1}(U) = (V \cap E^{c}) \cap B \) for some open set \(V \subset {@interval@}\) and some subset \( B \subset E\).
+<br> Any subset of the null set  \(E\) is measurable, hence \(f^{-1}(U)\) is {@mcq_correct(ta5)[1]@}.]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i> Your answer is partially correct.</span>]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans_yn1</name>
+      <type>algebraic</type>
+      <tans>ta_yn1</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans1</name>
+      <type>dropdown</type>
+      <tans>ta1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint>m(E)?</syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>dropdown</type>
+      <tans>ta3</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>dropdown</type>
+      <tans>ta4</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>dropdown</type>
+      <tans>ta5</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mcq_correct(ta1)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Since the function is continuous on a closed \(\[a, b\] \), then \{ x \in \[a, b\] | f is non continuous at x\} has Lebesgue measure zero.</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt5</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans5</sans>
+        <tans>mcq_correct(ta5)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt5-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prtA</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>mcq_correct(ta3)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prtA-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtA-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>mcq_correct(ta4)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtA-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtA-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>2033033635</deployedseed>
+    <deployedseed>1788052277</deployedseed>
+    <deployedseed>107855336</deployedseed>
+    <deployedseed>99882782</deployedseed>
+    <deployedseed>325685281</deployedseed>
+    <deployedseed>1631900312</deployedseed>
+    <deployedseed>919247292</deployedseed>
+    <deployedseed>701632324</deployedseed>
+    <deployedseed>1744943681</deployedseed>
+    <deployedseed>1404410800</deployedseed>
+    <deployedseed>1285962426</deployedseed>
+  </question>
+</quiz>

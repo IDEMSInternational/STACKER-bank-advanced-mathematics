@@ -1,0 +1,9 @@
+GOAL: The student proves that a cubic f(n), the product of three factors shifted by multiples of 3, is divisible by 3 for every integer n, by cases on the remainder of n on division by 3.
+DESCRIPTION: The statement shows the expanded cubic, for example f(n) = n^3 + 3n^2 + 2n. For each case n = 3k, 3k+1, 3k+2 the student writes in an equivalence box, line by line, f of that value ending in a line of the form = 3*(...), and then picks "divisible" or "not divisible" from a dropdown.
+STRUCTURE: Three cases, each one tree (`prt1`, `prt2`, `prt3`) covering its working box and its dropdown, shown together. Inside a tree the dropdown is reached only if the working is correct and ends in the right 3*(...) form.
+RANDOMIZATION: `a1`, `a2`, `a3` are each drawn from {-6, -3, 0, 3, 6}, and f(n) = (n+a1)(n+1+a2)(n+2+a3) expanded. `factor` is fixed at 1 (the random factor is commented out), so the divisor is always 3.
+ANSWER TESTS: Working (`ans1`, `ans2`, `ans3`): the equivalence test on the chain (each line equivalent to the one before), then the last line is compared with the teacher's 3*(...) by the commutative-associative equality test, so the bracket must be the teacher's expanded polynomial up to the order of terms. Dropdowns: "divisible".
+FEEDBACK: Per case: 0.3 for a valid chain, plus 0.4 for a last line in the right 3*(...) form, plus 0.3 for "divisible". A last line that does not match gets "It looks like you didn't factor out the number 3 in the last line of your answer." and the case ends at 0.3. Penalty 0.1. The worked solution shows each case as the substituted, expanded and factored forms.
+KEYWORDS: division with remainder; divisibility; expanding polynomials; factoring out a constant; proof by cases, proof by cases, divisibility, multiple of 3, remainder, modular arithmetic, integer polynomial, expansion, factorise
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

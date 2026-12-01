@@ -1,0 +1,9 @@
+GOAL: The student proves that x is odd whenever 3x + b (b even) is odd, by contraposition, after seeing why a direct attempt stalls.
+DESCRIPTION: The statement is "if x is an integer and 3x + b is odd, then x is odd". The proof first tries a direct route: 3x + b - 1 = 2k is a multiple of 2 (dropdown), with a table of values, and asks whether this direct route proves x odd (dropdown: No). Then it assumes x = 2k: the student writes 3x + b as = 6k + b and = 2*(3k + b/2) (equivalence box), types k' = 3k + b/2 (algebraic) and picks "even" (dropdown). Comprehension: is the statement of the form ∀x, P(x) ⇒ Q(x) (true/false); every integer is even or odd and not both (true/false); type of proof, hypothesis, where it is used, the definition used and the steps that use it (dropdowns).
+STRUCTURE: Twelve inputs, each with its own tree, shown together; trees are weighted 0.5 or 0.25.
+RANDOMIZATION: `b` is drawn from {2, 6, 10, 14, 18, 22, 26}; `a` is fixed at 3; dropdown options are shuffled.
+ANSWER TESTS: `ans2`: the two lines = 6k + b and = 2*(3k + b/2), compared as a list by algebraic equivalence; `ans9`: 3k + b/2, any equivalent form; `ans1`, `ans10`: true; `ans11`: "No"; `ans12`: "2"; `ans3`: "even"; `ans5`: "Proof by contraposition"; `ans7`: "Assume that x is an even integer"; `ans6`: "3"; `ans8`: the definition of an even integer; `ans4`: "3, 4, 5".
+FEEDBACK: No specific feedback, only right or wrong. Penalty 0.1. The worked solution explains why the direct proof fails and gives the contrapositive proof.
+KEYWORDS: odd and even integers; direct proof; contrapositive; linear expressions; hypotheses and definitions in a proof, contraposition, contrapositive, parity, odd, even, integer, direct proof, definition, hypothesis
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

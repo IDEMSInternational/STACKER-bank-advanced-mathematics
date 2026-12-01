@@ -1,0 +1,9 @@
+GOAL: The student finds the flaw in an induction proof that has no base case: the proof claims that a linear expression is at most a power of 2 from some n on.
+DESCRIPTION: The student reads a statement "for all integers n >= base, a_n <= p_n" (a_n linear, for example 6n-1; p_n a power of 2, for example 2^(n+1)) and a 7-step proof. The proof goes straight to the induction step: it doubles the hypothesis to get 2a_n <= p_(n+1), and uses a_n >= d for n >= base (d is the constant difference of the linear term) to get a_(n+1) <= 2a_n. Step 7 then concludes "by induction". From a dropdown the student picks "Yes, the proof is correct" or "No, there is a mistake in step k" (k = 1 to 7), then writes a short explanation in a notes box.
+STRUCTURE: Two inputs shown together: the dropdown `ans1`, marked by `prt1`, and the notes box `ans2`, which is not marked.
+RANDOMIZATION: One of 17 fixed triples (linear expression, power of 2, base) is drawn from `expressions`, the same list as Proof-by-induction-13. The proof's wording follows from the draw.
+ANSWER TESTS: `ans1`: the right choice is "No, there is a mistake in step 7" (value "7"), because step 7 concludes by induction without any base case; `prt1` node 0 compares the value with "7". `ans2` is not marked; its stored model answer is the placeholder "asdasdasds".
+FEEDBACK: The right choice gets 1 and the text "The base case is missing, and thus the induction doesn't work." Any other choice gets 0 and the same sentence. Nodes 1 and 2 compare with `ALT1_ANS1` and `ALT2_ANS1`, which are never defined, so they never match. There is no worked solution.
+KEYWORDS: mathematical induction; role of the base case; inductive step; inequalities, induction, missing base case, proof checking, error spotting, inequality, exponential, flawed proof
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

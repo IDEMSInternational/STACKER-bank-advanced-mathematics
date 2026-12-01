@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="multichoice">
+    <name>
+      <text>Sigma algebras</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p> </p>
+<p>Recall that a  \(\sigma-\)algebra on a set \(X\) is a collection \(\mathcal{A}\) of subsets of \(X\) that satisfies the following conditions:</p>
+<p> </p>
+<ol>
+<li>\(\emptyset,\;X\in \mathcal{A}\),</li>
+<li>If \(E\in \mathcal{A}\), then \(E^{c}\in \mathcal{A}\)</li>
+<li>If \(E_{1},\;E_{2},\;E_{3},\;\ldots\in\mathcal{A}\), then \(\cup_{n=1}^{\infty}E_{n}\in\mathcal{A}\) and \(\cap_{n=1}^{\infty}E_{n}\in\mathcal{A}\).</li>
+</ol>
+<p> </p>
+<p>Which of the following collection of subsets of \(X\) is a \(\sigma-\)algebra on \(X\)?</p>
+<p> </p>
+<p> </p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>false</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>none</answernumbering>
+    <showstandardinstruction>1</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Your answer is correct.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Your answer is partially correct.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Your answer is incorrect.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="20" format="html">
+      <text><![CDATA[<p>Let \(X\) be a non-empty set. The collection \(\mathcal{A}=\{\emptyset,\;X\}\).</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>This is indeed a \(\sigma-\)algebra. </p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="20" format="html">
+      <text><![CDATA[<p>Let \(X\) be a non-empty set. The collection \(\mathcal{A}=\mathcal{P}(X)\;\;(the\;power\;set\;of\;X)\).</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>This is indeed a \(\sigma-\)algebra. </p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="20" format="html">
+      <text><![CDATA[<p>Let \(X=[0,1]\). The collection \(\mathcal{A}=\{\emptyset,\;X,\;[0,1/2),\;[1/2,1]\}\).</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>This is correct. All properties of  \(\sigma-\)algebras are satisfied by this collection!</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Let \(X=[0,1]\). The collection \(\mathcal{A}=\{\emptyset,\;X,\;[0,1/2],\;[1/2,1]\}\).</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Is this collection closed under set complementation? Does it satisfy the second property?</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p> </p>
+<p>Let \(X=[0,1]\). The collection \(\mathcal{A}=\{\emptyset,\;X,\;[0,1/2],\;\{1/2\},\;[1/2,1]\}\).</p>
+<p> </p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Is this collection closed under set complementation? Does it satisfy the second property?</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="20" format="html">
+      <text><![CDATA[<p>Let \(X=[0,1]\). The collection \(\mathcal{A}=\{\emptyset,\;X,\;[0,1/2],\;(1/2,1],\;[0,1/2),\;\{1/2\},\;[1/2,1]\}\).</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>This is correct. All properties of  \(\sigma-\)algebras are satisfied by this collection!</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="20" format="html">
+      <text><![CDATA[<p>Let \(X=\mathbb{R}\) be a non-empty set. The collection \(\mathcal{A}=\{E\subset \mathbb{R}: \;E\;\text{ is countable or}\;E^{c}\;\text{ is countable}\}\).</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>This is correct. All properties of  \(\sigma-\)algebras are satisfied by this collection!</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Let \(X=\mathbb{R}\) be a non-empty set. The collection \(\mathcal{A}=\{E\subset \mathbb{R}: \;E\;\text{ is countable}\}\).</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Is this collection closed under set complementation? Does it satisfy the second property?</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+</quiz>

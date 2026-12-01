@@ -1,0 +1,9 @@
+GOAL: The student combines a red-to-blue ratio and a blue-to-green ratio through the shared blue term to get red to green, then uses a known number of green buttons to find the number of red ones.
+DESCRIPTION: The student is given red : blue = aa : bb_1 and blue : green = 1 : bb_2. (a) Give red : green, in two boxes either side of a colon. (b) Given that there are cc green buttons, give the number of red buttons, in one box. All boxes are algebraic. Each part is shown as worth 2 marks.
+STRUCTURE: Two parts shown together. `prt1` (worth 2) marks the ratio. `prt2` (worth 2) marks the count, with follow-through from the student's ratio in (a).
+RANDOMIZATION: `aa` is drawn from 2 to 8, `bb_1` from 2 to 4 (not `aa`), and `bb_2` from 2 to 7 (not `aa` or `bb_1`). They are redrawn until `aa` shares no factor with `bb_1` or with `bb_1*bb_2`, so the answer ratio is in lowest terms. `cf` is drawn from 2, 3, 4, and the number of green buttons is `cc` = `cf*bb_1*bb_2`.
+ANSWER TESTS: (a) The answer is `ta1` : `ta2` = aa : bb_1*bb_2. The pair is compared as a list. If that fails, any ratio with the same value (e.g. a scaled-up version) also gets full marks. (b) The answer is `ta3` = `cf*aa`, compared algebraically.
+FEEDBACK: (b) An answer that is right for the student's own ratio in (a), i.e. `cc/ans2*ans1`, gets full marks with a note that it follows from part (a). There is no feedback for wrong answers. The worked solution writes red, blue and green with multipliers x and y, equates the blue terms, and then solves the proportion for (b).
+KEYWORDS: ratios, equivalent ratios, combining ratios through a common term, proportion, scaling, ratio, combine ratios, proportion, buttons, red, blue, green, scaling, sharing
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

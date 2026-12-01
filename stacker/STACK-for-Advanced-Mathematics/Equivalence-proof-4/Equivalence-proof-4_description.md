@@ -1,0 +1,9 @@
+GOAL: The student tests whether the relation a ~ b, defined by n dividing c1*a + c2*b, is reflexive, symmetric and transitive on the integers.
+DESCRIPTION: The relation "a ~ b if n | (c1 a + c2 b)" is shown with drawn n, c1, c2. Reflexive: say true that n divides c1 a - c1 a, pick "~", pick "reflexive". Symmetric: pick the divisibility statement, type c1 a + c2 b = n*k, type the term added to reach c1 b + c2 a, type the rewritten sum (keyed 2*k + that term), type h, say whether h is an integer, pick symmetric or not. Transitive: type the two hypotheses with k and q, their sum, m with c1 a + c2 c = 2m, say whether m is an integer, pick transitive or not. Finally a dropdown on whether ~ is an equivalence relation. Seventeen boxes.
+STRUCTURE: All boxes are shown together. Fifteen trees; `prt1` and `prt14` mark two boxes each. Nothing is marked from an earlier answer.
+RANDOMIZATION: n is drawn from 2 to 16, c1 from -8 to 8 and c2 from -7 to 15, neither 0. The symmetric and transitive keys switch on whether c1 and c2 have the same parity.
+ANSWER TESTS: Typed answers are compared by algebraic equivalence with keys built for n = 2: the rewritten sum is 2*k + (c1 b + c2 a) - (c1 a + c2 b), h = k + ((c2-c1)/2) a + ((c1-c2)/2) b, m = ((c1+c2)/2) b. Reflexive is always the key. The true/false and dropdown keys follow the parity of c1 and c2.
+FEEDBACK: In `prt1` and `prt14` each box earns 0.5, the second checked only after a right first. Other parts are all or nothing; penalty 0.1. A worked solution fills in the same steps with the keys above.
+KEYWORDS: divisibility, relations on the integers, reflexive, symmetric, transitive, equivalence relation, parity of integers, equivalence relation, divisibility, reflexive, symmetric, transitive, integers, relation
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

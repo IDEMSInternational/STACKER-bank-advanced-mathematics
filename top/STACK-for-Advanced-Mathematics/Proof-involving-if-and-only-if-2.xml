@@ -1,0 +1,729 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Proof involving if and only if</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Consider the following proposition, and fill in the blanks in its proof. Then answer the comprehension questions below.</p>
+<hr />
+<p><strong>Proposition:</strong> \( \forall a, b \in \mathbb{Z} \), \(a \cong b\) mod \({@r@}\) if and only if \( a \cong b \) mod \({@p@}\) and \( a \cong b \) mod \({@q@}\).</p>
+<hr />
+<p><strong>Note:</strong> <br />Two numbers are congruent modulo a given number if they give the same remainder when divided by that number. <br />For example "19 and 64 are congruent modulo 5" and the notation is \( 19 \cong 64 \) mod \(5\).</p>
+<hr />
+<p><strong>Proof:</strong> <br />a. Suppose \(a \cong b\) mod \({@r@}\). <br />b. Then \( {@r@} \) divides \((a − b) \), so [[input:ans1]] for some \( k \in \mathbb{Z} \). [[feedback:prt1]] [[validation:ans1]] <br />c. Then \( (a − b) = {@p@}({@q@}k) = {@q@}({@p@}k) \), so \( (a − b) \) is [[input:ans2]]. <br />Then \( a \cong b \) mod \({@p@}\) and \(a \cong b\) mod \({@q@}\). [[feedback:prt2]] [[validation:ans2]] <br />d. Suppose \( a \cong b \) mod \({@q@}\) and \(a \cong b\) mod \({@p@}\). <br />e. Then [[input:ans3]] for some \( p, q \in \mathbb{Z} \).[[feedback:prt3]] [[validation:ans3]] <br />f. From the first expression, we see that [[input:ans4]]. [[feedback:prt4]] [[validation:ans4]] <br />g. Then \( q = {@p@}k \) for some \( k \in \mathbb{Z}\), so [[input:ans5]]. [[feedback:prt5]] [[validation:ans5]] <br />h. Therefore \(a \cong b\) mod \({@r@}\).</p>
+<hr />
+<p><strong>Proof Comprehension questions</strong> <br />1. What type is the proof? [[input:ans6]] [[validation:ans6]] [[feedback:prt6]]. <br />2. Choose right answers: [[input:ans7]] [[validation:ans7]] [[feedback:prt7]]. <br />3. Choose the steps that have allowed to justify the following: <br />a. \( a \cong b \) mod \({@p@}\) and \( a \cong b \) mod \({@q@}\) \( \implies \) \(a \cong b \) mod \({@r@}\) [[input:ans8]] [[validation:ans8]] [[feedback:prt8]] <br />b. \( a \cong b \) mod \({@r@}\) \( \implies \) \( a \cong b \) mod \({@p@}\) and \( a \cong b \) mod \({@q@}\) [[input:ans9]] [[validation:ans9]] [[feedback:prt9]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><strong> Worked solution</strong></p>
+<hr />
+<p><strong>Proposition:</strong> \( \forall a, b \in \mathbb{Z} \), \(a \cong b\) mod \({@r@}\) if and only if \( a \cong b \) mod \({@p@}\) and \( a \cong b \)mod \({@q@}\).</p>
+<hr />
+<p><strong>Note:</strong> <br />Two numbers are congruent modulo a given number if they give the same remainder when divided by that number. <br />For example "19 and 64 are congruent modulo 5" and the notation is \( 19 \cong 64 \) mod \(5\).</p>
+<hr />
+<p><strong>Proof:</strong> <br />a. Suppose \(a \cong b\) mod \({@r@}\). <br />b. Then \( {@r@} \) divides \((a − b) \), so \( {@r@}k = (a − b) \) for some \( x \in \mathbb{Z} \). <br />c. Then \( (a − b) = {@p@}({@q@}k) = {@q@}({@p@}k) \), so \( (a − b) \) is divisible by both \(2\) and \({@q@}\). <br />d. Then \( a \cong b \) mod \({@p@}\) and \(a \cong b\) mod \({@q@}\). <br />e. Suppose \( a \cong b \) mod \({@q@}\) and \(a \cong b\) mod \({@p@}\). <br />f. Then \( (a − b) = {@p@}p = {@q@}q \) for some \( p, q \in \mathbb{Z} \). <br />g. From the first expression, we see that \( (a − b) \) is even, so \( q \) is even as well. <br />h. Then \( q = {@p@}k \) for some \( k \in \mathbb{Z}\), so \( (a − b) = {@q@}q = {@r@}k \). <br />i. Therefore \(a \cong b\) mod \({@r@}\).</p>
+<hr />
+<p><strong>Proof Comprehension questions</strong> <br />1. The type of proof used is proof of if and only if. <br />2. Choose right answers: \(a\) is congruent to \(b\) modulo \(c\) means:</p>
+<ul>
+<li>\(c\) divides \((a - b)\)</li>
+<li>\((a - b) = c.k\) for some integers \(k\)</li>
+</ul>
+<p>. <br />3. Choose the steps that have allowed to justify the following: <br />a. \( a \cong b \) mod \({@p@}\) and \( a \cong b \) mod \({@q@}\) \( \implies \) \(a \cong b \) mod \({@r@}\) : d, e, f, g, h. <br />b. \( a \cong b \) mod \({@r@}\) \( \implies \) \( a \cong b \) mod \({@p@}\) and \( a \cong b \) mod \({@q@}\): a, b, c.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[p: rand([2,3,7]);
+q: rand([4,5]);
+r:p*q;
+text_ta1t: sconcat(r, "k = (a − b)");
+text_ta1f: sconcat(r, "k = (a − b).k");
+ta1:random_permutation([[text_ta1t, true],[text_ta1f, false]]);
+text1: sconcat("divisible by both ", p, " and ", q);
+text2: sconcat("not divisible by both ", p, " and ", q);
+text3: sconcat("a multiple both of ", p, " and ", q);
+ta2: random_permutation([[text1, true],[text2, false],[text3, false]]);
+text4: sconcat("(a − b) =", p,"p= ", q, "q");
+text5: sconcat("(a − b) = ", r, "p.q");
+ta3:random_permutation([[text4, true],[text5, false]]);
+ta4:random_permutation([["(a − b) is even, so q is even as well", true],["(a − b) is even, so q is odd as well", false],["(a − b) is odd, so q is even as well", false],["(a − b) is odd, so q is odd as well", false]]);
+text_ta5t: sconcat("(a − b) = ",q, " q = ", r, " k");
+text_ta5f: sconcat("(a − b) = ",q, " q = ", " 8k");
+ta5:random_permutation([[text_ta5t, true],[text_ta5f, false]]);
+ta6:random_permutation([["Proof of if and only if", true],["Proof by contradiction", false],["Proof by cases", false],["Direct proof", false]]);
+ta7:[[" a is congruent to b modulo c means c divides (a - b)", true],[" a is congruent to b modulo c means (a - b) = c.k for some integers k", true],[" a is congruent to b modulo c means c is a multiple of (a - b)", false]];
+ta8:[[ " step a", false],[ " step b", false],[ " step c", false],[ " step d", true],[ " step e", true],[ " step f", true],[ " step g", true],[ " step h", true]];
+ta9:[[ " step a", true],[ " step b", true],[ " step c", true],[ " step d", false],[ " step e", false],[ " step f", false],[ " step g", false],[ " step h", false]];]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>{@ta1@} {@ta2@} {@ta3@} {@ta4@} {@ta5@} {@ta6@}</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">[Godfrey Wabwire]</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Mary Sayuni </p>
+<p id="reviewer">[Juma Zevick]</p>
+<p id="description"> [The question requires students to find the lower and the upper bound of the given numbersGiven a proposition involving a congruence, fill in the blanks in its proof and answer the comprehension question]</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<p>Correct answer, well done.</p>]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<p><span style="font-size: 1.5em; color: orange;"> Your answer is partially correct.</span></p>]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<p>Incorrect answer.</p>]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>dropdown</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>dropdown</type>
+      <tans>ta2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>dropdown</type>
+      <tans>ta3</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>dropdown</type>
+      <tans>ta4</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>dropdown</type>
+      <tans>ta5</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans6</name>
+      <type>dropdown</type>
+      <tans>ta6</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans7</name>
+      <type>checkbox</type>
+      <tans>ta7</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans8</name>
+      <type>checkbox</type>
+      <tans>ta8</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans9</name>
+      <type>checkbox</type>
+      <tans>ta9</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mcq_correct(ta1)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mcq_correct(ta2)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>mcq_correct(ta3)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>mcq_correct(ta4)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt5</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans5</sans>
+        <tans>mcq_correct(ta5)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt5-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt6</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans6</sans>
+        <tans>mcq_correct(ta6)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt6-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt6-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt7</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans7</sans>
+        <tans>mcq_correct(ta7)</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt7-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt7-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt8</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans8</sans>
+        <tans>mcq_correct(ta8)</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt8-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt8-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt9</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans9</sans>
+        <tans>mcq_correct(ta9)</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt9-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt9-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1835325643</deployedseed>
+    <deployedseed>1860872986</deployedseed>
+    <deployedseed>564079903</deployedseed>
+    <deployedseed>869138372</deployedseed>
+    <deployedseed>1017615639</deployedseed>
+    <deployedseed>950019414</deployedseed>
+    <deployedseed>660614545</deployedseed>
+    <deployedseed>547340417</deployedseed>
+    <deployedseed>2019086685</deployedseed>
+    <deployedseed>673015245</deployedseed>
+    <deployedseed>524536464</deployedseed>
+    <deployedseed>1686139999</deployedseed>
+    <deployedseed>478845997</deployedseed>
+    <deployedseed>690295144</deployedseed>
+    <deployedseed>1774450610</deployedseed>
+    <deployedseed>294189907</deployedseed>
+    <deployedseed>1922969463</deployedseed>
+    <deployedseed>809578127</deployedseed>
+    <deployedseed>1448933134</deployedseed>
+    <deployedseed>1145608127</deployedseed>
+    <deployedseed>138772069</deployedseed>
+    <deployedseed>2139303573</deployedseed>
+    <deployedseed>821954657</deployedseed>
+    <deployedseed>107855157</deployedseed>
+    <deployedseed>882859261</deployedseed>
+    <deployedseed>674787388</deployedseed>
+    <deployedseed>990662096</deployedseed>
+    <deployedseed>155729240</deployedseed>
+    <deployedseed>1093664181</deployedseed>
+    <deployedseed>872910364</deployedseed>
+    <deployedseed>726016341</deployedseed>
+    <deployedseed>1619219368</deployedseed>
+    <deployedseed>155889187</deployedseed>
+    <deployedseed>395237251</deployedseed>
+    <deployedseed>778654046</deployedseed>
+    <deployedseed>1661250045</deployedseed>
+    <deployedseed>983153152</deployedseed>
+    <deployedseed>1485402493</deployedseed>
+    <deployedseed>1520700359</deployedseed>
+    <deployedseed>1373449148</deployedseed>
+    <deployedseed>247866842</deployedseed>
+    <deployedseed>883981950</deployedseed>
+    <deployedseed>1999338823</deployedseed>
+    <deployedseed>254841903</deployedseed>
+    <deployedseed>464487199</deployedseed>
+    <deployedseed>1307983571</deployedseed>
+    <deployedseed>1907953963</deployedseed>
+    <deployedseed>1872995910</deployedseed>
+    <deployedseed>362703113</deployedseed>
+    <deployedseed>2099969830</deployedseed>
+    <deployedseed>1498105231</deployedseed>
+    <deployedseed>1079521058</deployedseed>
+    <deployedseed>724231981</deployedseed>
+    <deployedseed>1058095710</deployedseed>
+    <deployedseed>740816744</deployedseed>
+    <deployedseed>671827349</deployedseed>
+    <deployedseed>1380919032</deployedseed>
+    <deployedseed>1339955899</deployedseed>
+    <deployedseed>793910378</deployedseed>
+    <deployedseed>483013955</deployedseed>
+    <deployedseed>1916805483</deployedseed>
+    <deployedseed>874836629</deployedseed>
+    <deployedseed>1162868774</deployedseed>
+    <deployedseed>1049111280</deployedseed>
+    <deployedseed>1832111468</deployedseed>
+    <deployedseed>1128049545</deployedseed>
+    <deployedseed>479496728</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>first(mcq_correct(ta1))</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>first(mcq_correct(ta2))</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>first(mcq_correct(ta3))</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>first(mcq_correct(ta4))</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>first(mcq_correct(ta5))</value>
+      </testinput>
+      <testinput>
+        <name>ans6</name>
+        <value>first(mcq_correct(ta6))</value>
+      </testinput>
+      <testinput>
+        <name>ans7</name>
+        <value>mcq_correct(ta7)</value>
+      </testinput>
+      <testinput>
+        <name>ans8</name>
+        <value>mcq_correct(ta8)</value>
+      </testinput>
+      <testinput>
+        <name>ans9</name>
+        <value>mcq_correct(ta9)</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt5</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt5-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt6</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt6-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt7</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt7-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt8</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt8-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt9</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt9-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

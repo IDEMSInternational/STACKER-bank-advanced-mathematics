@@ -1,0 +1,468 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Determine whether a sentence is a statement or not. If it is a statement, give its truth value 4</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Determine whether each of the sentences below is a statement or not.
+<br>If it is a statement, determine if it is true, false, or not able to be determined.</p>
+
+<br>
+
+<table>
+
+<tr>
+<td>(a) "{@statements[1][2]@}" &emsp;</td> 
+<td>[[input:ans1]] [[validation:ans1]]
+<br>[[feedback:prt1]]</td>
+</tr>
+
+<tr>
+<td><br>(b) "{@statements[2][2]@}" &emsp;</td>
+<td><br>[[input:ans2]] [[validation:ans2]]
+<br>[[feedback:prt2]]</td>
+</tr>
+
+<tr>
+<td><br>(c) "{@statements[3][2]@}" &emsp;</td>
+<td><br>[[input:ans3]] [[validation:ans3]]
+<br>[[feedback:prt3]]</td>
+</tr>
+
+</table>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+
+<p>We recall that the definition of a "statement" is <b>a sentence which has truth value</b>.
+<br>So, to be a statement a sentence must be either true or false but not both.</p>
+
+<br>
+
+[[ foreach x="makelist(i,i,1,12)" ]]
+
+[[ if test="member(x, index_list)" ]]
+
+<p>
+{@if statements[1][1]=x then "(a)" else if statements[2][1]=x then "<br>(b)" else "<br>(c)"@} 
+{@feedback[x][2]@}
+</p>
+
+[[/ if ]]
+
+[[/ foreach ]]]]></text>
+    </generalfeedback>
+    <defaultgrade>5.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/* possible model answers for different types of statements */
+true_stat: [
+    [1, true, "Yes, it is a statement with true value"],
+    [2, false, "Yes, it is a statement with false value"],
+    [3, false, "Yes, it is a statement, but we do not know the value"],
+    [4, false, "No, it is not a statement"]
+];
+
+false_stat: [
+    [1, false, "Yes, it is a statement with true value"],
+    [2, true, "Yes, it is a statement with false value"],
+    [3, false, "Yes, it is a statement, but we do not know the value"],
+    [4, false, "No, it is not a statement"]
+];
+
+undet_stat: [
+    [1, false, "Yes, it is a statement with true value"],
+    [2, false, "Yes, it is a statement with false value"],
+    [3, true, "Yes, it is a statement, but we do not know the value"],
+    [4, false, "No, it is not a statement"]
+];
+
+non_stat: [
+    [1, false, "Yes, it is a statement with true value"],
+    [2, false, "Yes, it is a statement with false value"],
+    [3, false, "Yes, it is a statement, but we do not know the value"],
+    [4, true, "No, it is not a statement"]
+];
+
+/* statements in format:
+[unique index, statement string, model answer] */
+
+/* we use "sort" to ensure that the questions have a consistent relative order which we replicate in the worked solution */
+
+statements: sort(rand_selection([
+    rand([
+        [1, "Are you tired yet?", non_stat], 
+        [2, "You are tired.", undet_stat]
+    ]),
+    rand([
+        [3, "\\(2 + 2 = 5\\)", false_stat],
+        [4, "\\(2 + 2 = 4\\)", true_stat],
+        [5, "\\(2 + 2\\)", non_stat]
+    ]),
+    rand([
+        [6, "All odd numbers are prime.", false_stat],
+        [7, "All prime numbers are odd.", false_stat],
+        [8, "All prime numbers are integers.", true_stat]
+    ]),
+    rand([
+        [9, "There are 50 US states.", true_stat],
+        [10, "There are 60 US states.", false_stat]
+    ]),
+    rand([
+        [11, "Paul is always nice.", non_stat],
+        [12, "They say that Paul is always nice.", undet_stat]
+    ])
+], 3));
+
+index_list: makelist(statements[i][1], i, 1, 3);
+
+/* feedback for statements in format: 
+[unique index, feedback string] */
+
+feedback: [
+
+[1, "\"Are you tired yet?\", is <b>not a statement</b>.
+<br>The sentence is a question, and therefore there is no claim to which we can ascribe a truth value.</p>"],
+
+[2, "\"I am tired\", is <b>a statement, but we do not know the value</b>.
+<br>This sentence a \"statement\" because it has a unique truth value, the person is either tired or they are not and they cannot be both. 
+<br>However we do not have enough information to say whether the statement it is true or false, since we do not know to whom \"you\" refers.</p>"],
+
+[3, "\"\\(2 + 2 = 5\\)\", is <b>a statement with false value</b>.
+<br>The sentence is a \"statement\" because it has a unique truth value.
+<br>Clearly \(2 + 2 \neq 5\), so we can determine that this value is false.</p>"],
+
+[4, "\"\\(2 + 2 = 4\\)\", is <b>a statement with true value</b>.
+<br>The sentence is a \"statement\" because it has a unique truth value. 
+<br>Clearly \\(2 + 2 = 4\\), so we can determine that this value is true.</p>"],
+
+[5, "\"\\(2 + 2\\)\", is <b>not a statement</b>.
+<br>The sentence is an expression, and therefore there is no claim to which we can ascribe a truth value.</p>"],
+
+[6, "\"All odd numbers are prime\", is <b>a statement with false value</b>.
+<br>The sentence is a \"statement\" because it has a unique truth value. 
+<br>Since \\(9\\) is odd but not prime, we can determine that this value is false.</p>"],
+
+[7, "\"All prime numbers are odd\", is <b>a statement with false value</b>.
+<br>The sentence is a \"statement\" because it has a unique truth value. 
+<br>Since \\(2\\) is prime but not odd, we can determine that this value is false.</p>"],
+
+[8, "\"All prime numbers are integers\", is <b>a statement with true value</b>.
+<br>The sentence is a \"statement\" because it has a unique truth value. 
+<br>Since definitionally, a prime is always an integer, we can determine that this value is true.</p>"],
+
+[9, "\"There are 50 US states\", is <b>a statement with true value</b>.
+<br>The sentence is a \"statement\" because it has a unique truth value. 
+<br>Although we may need to research the answer, we have sufficient information to determine that this value is true.</p>"],
+
+[10, "\"There are 60 US states\", is <b>a statement with true value</b>.
+<br>The sentence is a \"statement\" because it has a unique truth value. 
+<br>Although we may need to research the answer, we have sufficient information to determine that this value is false.</p>"],
+
+[11, "\"Paul is always nice\", is <b>not a statement</b>.
+<br>The sentence is an opinion, and therefore may not have a unique truth value.
+<br>Some people may state this claim truthfully, while for others it would be false.</p>"],
+
+[12, "\"They said that Paul is always nice.\", is <b>a statement, but we do not know the value</b>.
+<br>This sentence a \"statement\" because it has a unique truth value, they either said this or they did not. 
+<br>However we do not have enough information to say whether the statement it is true or false, since we do not know to whom \"they\" refers.</p>"]
+
+];]]></text>
+    </questionvariables>
+    <specificfeedback format="moodle_auto_format">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>(a) "{@statements[1][2]@}" {@statements[1][3][mcq_correct(statements[1][3])[1]][3]@}</p>
+<p>(b) "{@statements[2][2]@}" {@statements[2][3][mcq_correct(statements[2][3])[1]][3]@}</p>
+<p>(c) "{@statements[3][2]@}" {@statements[3][3][mcq_correct(statements[3][3])[1]][3]@}</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo/p>
+<p id="concept">N/A</p>
+<p id="reviewer">Nixson Kiplagat</p>
+<p id="reviewer">Dan Kelly</p>
+<p id="description">Given a sentence, say whether it is a statement or not. If yes, give its true value.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>dropdown</type>
+      <tans>statements[1][3]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>dropdown</type>
+      <tans>statements[2][3]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>dropdown</type>
+      <tans>statements[3][3]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>check for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mcq_correct(statements[1][3])[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>check for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mcq_correct(statements[2][3])[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>check for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>mcq_correct(statements[3][3])[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1520418820</deployedseed>
+    <deployedseed>1112575335</deployedseed>
+    <deployedseed>279677683</deployedseed>
+    <deployedseed>1365257134</deployedseed>
+    <deployedseed>1483122412</deployedseed>
+    <deployedseed>220998242</deployedseed>
+    <deployedseed>1435397276</deployedseed>
+    <deployedseed>1293833778</deployedseed>
+    <deployedseed>1120799601</deployedseed>
+    <deployedseed>1114383696</deployedseed>
+    <deployedseed>959619193</deployedseed>
+    <deployedseed>753888260</deployedseed>
+    <deployedseed>1114381734</deployedseed>
+    <deployedseed>1079148282</deployedseed>
+    <deployedseed>823935634</deployedseed>
+    <deployedseed>1767739394</deployedseed>
+    <deployedseed>1936628430</deployedseed>
+    <deployedseed>1779395246</deployedseed>
+    <deployedseed>1749675958</deployedseed>
+    <deployedseed>1804398662</deployedseed>
+    <deployedseed>1470608217</deployedseed>
+    <deployedseed>1761713895</deployedseed>
+    <deployedseed>1725984429</deployedseed>
+    <deployedseed>1917683112</deployedseed>
+    <deployedseed>469010927</deployedseed>
+    <deployedseed>1471122885</deployedseed>
+    <deployedseed>966624545</deployedseed>
+    <deployedseed>1223123322</deployedseed>
+    <deployedseed>796821599</deployedseed>
+    <deployedseed>1767605032</deployedseed>
+    <deployedseed>228442042</deployedseed>
+    <deployedseed>1641927876</deployedseed>
+    <deployedseed>2085287447</deployedseed>
+    <deployedseed>1257851100</deployedseed>
+    <deployedseed>971216839</deployedseed>
+    <deployedseed>1537451691</deployedseed>
+    <deployedseed>1456573120</deployedseed>
+    <deployedseed>1561046197</deployedseed>
+    <deployedseed>743274198</deployedseed>
+    <deployedseed>1923829974</deployedseed>
+    <deployedseed>1163997299</deployedseed>
+    <deployedseed>1828413870</deployedseed>
+    <deployedseed>530533290</deployedseed>
+    <deployedseed>1342374098</deployedseed>
+    <deployedseed>1113364482</deployedseed>
+    <deployedseed>1328235564</deployedseed>
+    <deployedseed>440443043</deployedseed>
+    <deployedseed>627371533</deployedseed>
+    <deployedseed>1891967694</deployedseed>
+    <deployedseed>851331555</deployedseed>
+    <deployedseed>1546876399</deployedseed>
+    <deployedseed>571186068</deployedseed>
+    <deployedseed>23158232</deployedseed>
+    <deployedseed>775677674</deployedseed>
+    <deployedseed>598003787</deployedseed>
+    <deployedseed>1251068592</deployedseed>
+    <deployedseed>454780465</deployedseed>
+    <deployedseed>1163296363</deployedseed>
+    <deployedseed>933542581</deployedseed>
+    <deployedseed>1200955445</deployedseed>
+    <deployedseed>1632680009</deployedseed>
+    <deployedseed>2021095766</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>first(mcq_correct(statements[1][3]))</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>first(mcq_correct(statements[2][3]))</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>first(mcq_correct(statements[3][3]))</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

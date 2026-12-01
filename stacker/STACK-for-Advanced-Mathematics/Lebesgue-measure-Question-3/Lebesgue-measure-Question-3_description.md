@@ -1,0 +1,9 @@
+GOAL: Prove or disprove two claims about a measurable set E ⊂ R^n: a null set has a null closure, and a set whose closure is null is itself null.
+DESCRIPTION: (a) If E has measure zero, does its closure? The student clicks True or False. False reveals: the rational points E of [0,1] are countable, hence [`ans1`], an algebraic box prefilled "m(E)=?" expecting m(E)=0. They are dense, hence the closure is [`ans2`], a dropdown with [0,1], (0,1), E and "closed subset of E". (b) If the closure is null, is E? True reveals: by the [`ans3`] property of the measure (monotone, additive, continuity or sub-additive), [`ans4`], a dropdown whose right option is "E also has Lebesgue measure zero.".
+STRUCTURE: The buttons write into the hidden boxes `ans_yn1` and `ans_yn2` (marked by `prtyn1`, `prtyn2`). The follow-up blanks appear only after the right button is clicked. `prtA` marks `ans1` and `ans2`, and `prtB` marks `ans3` and `ans4`.
+RANDOMIZATION: Only the order of the dropdown options is shuffled.
+ANSWER TESTS: Both hidden boxes must be true, which the revealing (right) buttons store: False in (a), True in (b). `ans1` must be algebraically equivalent to m(E)=0. The dropdowns must be "[0,1]", "monotone" and "E also has Lebesgue measure zero.".
+FEEDBACK: No written feedback. `prtA` gives 1 when `ans1` is right and adds 1 when `ans2` is right. `prtB` gives 1 when `ans3` is right and 0 more for `ans4` either way. A worked solution is shown after the attempt. Penalty 0.1.
+KEYWORDS: Lebesgue measure; closure of a set; countable sets have measure zero; dense sets; monotonicity of measure, Lebesgue measure, closure, null set, countable set, rational points, dense, monotone, counterexample
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

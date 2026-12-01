@@ -1,0 +1,9 @@
+GOAL: The student completes a given proof that almost uniform convergence of measurable functions implies convergence almost everywhere, by naming the key facts the proof uses.
+DESCRIPTION: The student reads the statement (on a measure space, if (f_n) converges almost uniformly to f then it converges almost everywhere) and a six-step proof with three blanks, each a dropdown. Blank 1: how (f_n) converges to f on X\E_n (options: uniformly, almost uniformly, in measure, absolutely, almost everywhere). Blank 2: what kind of sequence (E_n) is (monotone decreasing or monotone increasing). Blank 3: the property of the measure that gives mu(intersection of E_n) = lim mu(E_n) (continuity from above, continuity from below, monotone property). The text links to outside definitions of almost uniform and almost everywhere convergence.
+STRUCTURE: Three independent blanks shown together in the proof, each marked by its own tree (`prt1`, `prt2`, `prt3`); none depends on another.
+RANDOMIZATION: Only the order of the options in each dropdown is shuffled (`ta1`, `ta2`, `ta3` by random_permutation); the proof and the right answers are fixed.
+ANSWER TESTS: Blank 1: "uniformly". Blank 2: "monotone decreasing". Blank 3: "continuity of the measure from above". Each is the chosen option compared with the keyed one; full mark for the keyed option, 0 otherwise.
+FEEDBACK: No specific feedback and no worked solution: each tree only gives 1 or 0. Penalty 0.1 per extra try.
+KEYWORDS: measure spaces; measurable functions; uniform, almost uniform and almost everywhere convergence; decreasing sequences of sets; continuity of a measure from above; null sets, almost uniform convergence, almost everywhere convergence, uniform convergence, null set, continuity from above, decreasing sequence of sets, measure theory, proof completion
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

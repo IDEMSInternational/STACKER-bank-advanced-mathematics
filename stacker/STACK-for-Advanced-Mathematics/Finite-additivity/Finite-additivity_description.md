@@ -1,0 +1,9 @@
+GOAL: The student reads an induction proof that the Lebesgue measure mu* is finitely additive on the measurable sets, and names the reasons behind its steps and the steps that use each fact.
+DESCRIPTION: The theorem and a nine-step proof by induction (on A intersected with the union of E_1 to E_n) are shown. Inside the proof the student types step numbers: the step whose equation has B replaced (5), the step supplying the substitutions (4), and picks from a dropdown the set put in place of A at the end (X). After the proof: tick the steps that use the disjointness condition (4 and 2), tick the reasons for the observations in step 4 and for step 5 holding for every B (two valid reasons each), and type the step where the induction hypothesis was made (3) and where induction is applied (8). Eight boxes: three checkboxes, four numerical boxes, one dropdown.
+STRUCTURE: All boxes are shown together, each with its own tree; none is marked from another's answer.
+RANDOMIZATION: None: the values are fixed (the options are shuffled).
+ANSWER TESTS: Step numbers must equal 5, 4, 3 and 8. The checkboxes must have exactly the right options ticked; the dropdown must be X.
+FEEDBACK: Each part is all or nothing; penalty 0.1. After any answer, `prt1` shows a note on why step 4 holds and `prt6` a note that step 8 applies the assumption of step 3. `prt8` has an explanation step by step of which steps use disjointness, but it sits on a branch that is never reached. No worked solution is given.
+KEYWORDS: Lebesgue measure mu*; measurability of a set E as splitting every B into its parts inside and outside E; pairwise disjoint sets; intersection with a set and its complement; proof by induction, finite additivity, Lebesgue measure, measurable sets, disjoint union, induction, proof structure, measure theory
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

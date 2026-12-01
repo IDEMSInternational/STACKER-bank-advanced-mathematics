@@ -1,0 +1,9 @@
+GOAL: The student completes a direct proof that if x is odd then a*x^2 is odd (a an odd number), then answers questions on the proof's structure.
+DESCRIPTION: The theorem "If x is an odd integer, then a*x^2 is odd" is shown with a drawn odd a. The proof sets x = 2k + 1. The student writes, in an equivalence-reasoning box, the chain a*x^2 = a*(2k+1)^2 = a*(4k^2+4k+1) = 4ak^2+4ak+a = 2*(...)+1 (the syntax hint uses n for the number a), then types k' with a*x^2 = 2k'+1. Comprehension: two true/false boxes (the theorem has the form for all x, P(x) => Q(x); every integer is even or odd and not both), and dropdowns for what the proof omitted (the hypothesis), the hypothesis itself, the step where it is omitted (1), the definition of an odd integer used, the steps using it (1 and 4), and the type of proof (direct). Ten boxes.
+STRUCTURE: All boxes are shown together; each box has its own tree, and none is marked from another's answer.
+RANDOMIZATION: a is drawn from 3, 5, 7, 9, 11; the dropdown options are shuffled. Every draw works, since a is always odd.
+ANSWER TESTS: The chain must start with a*(2k+1)^2 (the teacher's first line) and every step must be equivalent (EquivFirst, without simplification). k' must be algebraically equivalent to 2ak^2 + 2ak + (a-1)/2, for example 12k^2+12k+1 when a = 3. Both true/false answers are true. Dropdowns must match the right option.
+FEEDBACK: Each part is all or nothing; penalty 0.1. No mistake is singled out. A worked solution shows the full chain with the drawn a, the value of k', and the answers to the comprehension questions.
+KEYWORDS: direct proof, definition of odd integers, expanding (2k+1)^2, universal implication, hypothesis, parity, direct proof, odd integer, parity, square, definition, hypothesis, proof comprehension
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

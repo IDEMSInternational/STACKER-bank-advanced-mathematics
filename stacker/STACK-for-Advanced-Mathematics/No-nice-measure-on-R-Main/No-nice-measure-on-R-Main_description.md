@@ -1,0 +1,9 @@
+GOAL: Work through the Vitali argument that no translation-invariant measure on all subsets of R gives [0,1) measure 1, filling gaps and locating where each hypothesis is used.
+DESCRIPTION: The student reads a full proof with a diagram of N_q. It builds the set N of representatives of the classes of x ∼ y iff y − x ∈ Q, and the translates N_q for q ∈ Q ∩ [0,1). It shows the N_q are disjoint and cover [0,1) and each has measure μ(N), and so reaches a contradiction. In the proof the student fills two algebraic boxes: n₁ − n₂ = q − p + z − y, and x = n + q + z. Five dropdowns give the reason for a step ("by the definition of ∼", "by the definition of N", "as the two parts are disjoint"). Then four questions follow. How many rationals does N contain (algebraic box, 1)? Where is translation invariance used (8.3)? Where is μ([0,1)) = 1 used (11)? Where is countable additivity used (7)? The last three are dropdowns of step numbers.
+STRUCTURE: All boxes are shown together, each with its own one-node tree (`prt52` to `prt84`, `prtq1` to `prtq4`).
+RANDOMIZATION: Only the order of the options in the five reason dropdowns is shuffled. The step-number dropdowns are in fixed order, and the question note says "No randomization".
+ANSWER TESTS: `ans52` must be algebraically equivalent to q − p + z − y, `ans65` to n + q + z, and `ansq1` must equal 1. Each dropdown must be its keyed option.
+FEEDBACK: Only `prtq1` explains a wrong answer: exactly one class (the rationals) has a rational representative. The other trees just mark. There is no worked solution. Penalty 0.1.
+KEYWORDS: Vitali set; equivalence relation by rational differences; axiom of choice; translation invariance; countable additivity; disjoint unions, Vitali set, non-measurable set, translation invariance, countable additivity, axiom of choice, equivalence classes, sigma-algebra motivation
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

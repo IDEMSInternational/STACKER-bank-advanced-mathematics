@@ -1,0 +1,9 @@
+GOAL: The student reads five arrow diagrams and decides which are functions, which are one-to-one and which are onto, and gives the domain, codomain and range of one of them.
+DESCRIPTION: The student sees five arrow diagrams (an image file) and a note on typing sets with braces. Questions: which figures are functions (checkbox); which satisfy "x ≠ y implies f(x) ≠ f(y)" (checkbox); which satisfy "f(x) = f(y) implies x = y" (checkbox); for figure 1, the domain, codomain and range, each typed as a set (algebraic boxes); which functions have range equal to codomain (checkbox); which satisfy "every y in the codomain has an x with f(x) = y" (checkbox).
+STRUCTURE: Eight inputs, each with its own tree, shown together. Questions 2 and 3, and questions 5 and 6, ask for the same property in two forms; the worked solution points this out.
+RANDOMIZATION: None: the values are fixed.
+ANSWER TESTS: `ans1`: figures 1, 2, 3, 4; `ans2` and `ans3`: figures 1 and 3; `ans4`: {a,b,c}; `ans5`: {1,2,3,4}; `ans6`: {1,3,4}; `ans7` and `ans8`: figures 2 and 3. The checkboxes need exactly the right set of figures; the sets are compared algebraically, so any order of elements is accepted.
+FEEDBACK: A wrong answer to `ans1` to `ans6` gets an explanation: figure 5 is not a function since a has two images; figures 2 and 4 send two inputs to 2; the two properties are equivalent; how the domain, codomain and range of figure 1 are read. `ans7` and `ans8` are right or wrong only. Penalty 0.1. The worked solution recalls the definition of a function and gives every answer with reasons.
+KEYWORDS: definition of a function; domain, codomain and range; injective maps; surjective maps; equivalent forms of injectivity, function, arrow diagram, mapping, injection, surjection, one-to-one, onto, domain, codomain, range, image, bijection
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

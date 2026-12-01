@@ -1,0 +1,9 @@
+GOAL: The student recognises Modus Ponens, Modus Tollens and the Law of Syllogism from their logical forms, then writes an everyday argument in symbols and draws its conclusion.
+DESCRIPTION: Part 1: for each of three forms, (P ∧ (P ⇒ Q)) ⇒ Q, (¬Q ∧ (P ⇒ Q)) ⇒ ¬P and ((P ⇒ Q) ∧ (Q ⇒ R)) ⇒ (P ⇒ R), the student picks its name from a dropdown. Part 2 gives the statement "If Peter is unsure of an address, then he will phone. Peter is unsure of John's address", with P(x), Q(x) and P(a) defined. The student types its form in an algebraic box, using "implies" and "and" (as the hint says); picks the conclusion, Q(a) or Q(x); picks the rule applied; and picks what Peter does ("Peter phones John" or "Peter does not phone John").
+STRUCTURE: Seven inputs shown together, each marked by its own PRT. The three naming PRTs and the conclusion PRT count 0.5 each, and the others 1. No input is marked from another one.
+RANDOMIZATION: None: the values are fixed. Only the order of the dropdown options is shuffled.
+ANSWER TESTS: The dropdowns must be the right option: Modus Ponens, Modus Tollens, Law of Syllogism; Q(a); Modus Ponens; "Peter phones John". The typed form `ans4` is compared with (P(x) implies Q(x)) and P(a) by STACK's PropLogic test, which accepts any logically equivalent form, for example with the two parts in the other order.
+FEEDBACK: Each PRT gives 1 or 0, and no mistake gets its own feedback text. The general feedback is a worked solution: it explains the arbitrary address x against the fixed address a, gives the form (P(x) ⇒ Q(x)) ∧ P(a), and concludes by Modus Ponens that Peter phones John.
+KEYWORDS: propositional logic, implication, conjunction, rules of inference, predicates with a variable and a constant, modus ponens, modus tollens, syllogism, rules of inference, implication, logic, argument form, predicate
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

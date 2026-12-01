@@ -1,0 +1,9 @@
+GOAL: The student solves x + sqrt(p x) = 0 by squaring and then checking the candidates, and sees that the check is what makes "x is a solution if and only if x = 0" true.
+DESCRIPTION: The student is shown the one-way deduction x = -sqrt(px), so x^2 = px, so x = 0 or x = p. They then enter the value of x + sqrt(px) at x = 0 and at x = p (algebraic boxes), choose from a dropdown whether the second value is "≠ 0" or "= 0", and choose the solution set: "x = 0", "x = p", "x = 0 or x = p" or "x = 0 and x = p". Comprehension questions follow: tick whether the proof relied on a conditional or a biconditional statement; say Yes/No whether the check is critical; say Yes/No whether stopping after the first part gives a wrong solution set; and choose the solution set of x^2 - px = 0.
+STRUCTURE: All inputs are shown together. `prt1` marks the two values and the "≠ 0" dropdown together; each other input has its own PRT (`prt2` to `prt6`).
+RANDOMIZATION: `p` is an integer from 1 to 20. The order of the options in the dropdowns is shuffled.
+ANSWER TESTS: `ans1`: 0; `ans2`: p + sqrt(p·p), that is 2p, any equivalent form. The dropdowns must be the right option: "≠ 0"; "x = 0"; "Yes" (the check is critical); "No" for the question about stopping after the first part; "x = 0 or x = p" for x^2 - px = 0. The checkbox must be exactly "Biconditional statement".
+FEEDBACK: `prt1` gives 0.3 for the value at 0, 0.3 for the value at p and 0.4 for "≠ 0", each independently. The other PRTs give 1 or 0. No mistake gets its own feedback text. The general feedback is a worked solution with the comprehension answers.
+KEYWORDS: squaring both sides, factorising a quadratic, extraneous roots, checking solutions, biconditional statements, square root equation, extraneous solution, verification, biconditional, if and only if, squaring, factorisation
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

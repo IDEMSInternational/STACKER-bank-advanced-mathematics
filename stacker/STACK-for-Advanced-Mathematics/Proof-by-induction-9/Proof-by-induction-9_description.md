@@ -1,0 +1,9 @@
+GOAL: The student completes an induction proof of a closed form for the sum of a random linear term, with the sum starting at 1 or 3.
+DESCRIPTION: The statement is "sum from k = a to n of (c k + d) = closed form in n", with the numbers filled in. The student fills seven blanks. In the base case they enter the left side and the right side at n = a and choose whether P(a) is true. In the induction step they enter the term for k = n+1; then the closed form at n plus that term (using the hypothesis); then the closed form at n+1. Finally they choose whether P(n+1) is true. Five boxes take algebraic expressions and two are true/false choices.
+STRUCTURE: All blanks are shown together. `prt1`, `prt2`, `prt3` and `prt5` each mark one blank. `prt4` marks `ans4`, `ans5` and `ans5s`, each on its own.
+RANDOMIZATION: `a` is 1 or 3, `c` is an integer from -3 to 6, and `d` an integer from -2 to 7. The term is `var` = c*k + d. There is no condition on the draw: `c` can be 0, and `c` and `d` can both be 0.
+ANSWER TESTS: Algebraic equivalence for every blank: `ans1` and `ans2` the value of the term at k = a; `ans3` and `ans6` true; `ans4` the term at k = n+1; `ans5` `sm` + `ta4`; `ans5s` the closed form at n+1.
+FEEDBACK: `prt4` gives 0.2 for the added term, 0.4 for `ans5` and 0.4 for `ans5s`, each awarded independently. The other PRTs give 1 or 0. No mistake gets its own feedback text. The general feedback repeats the proof with the values filled in, as a worked solution. One test case checks that the teacher's answers get full marks.
+KEYWORDS: mathematical induction; sigma notation; arithmetic series; base case at a general start index, induction, summation, sigma notation, arithmetic series, linear term, closed form, base case, inductive step
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Proof by induction</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Consider the following statement and its proof.</p>
+<hr>
+<p><b>Statement:</b> For all integers \(n \geq {@base@}\), it holds that \({@expr_lin@} \leq {@expr_pow@}\).</p>
+<p><b>Proof:</b></p>
+<ol>
+<li>We proceed by induction. Let \(a_n = {@expr_lin@}\) and \(p_n = {@expr_pow@}\).</li>
+<li><i>Base Case:</i> For \(n = {@base@}\), we have \(a_{@base@} = {@base_lin@} \leq {@base_pow@} = p_{@base@}\).</li>
+<li><i>Induction Step:</i> Assume that \(a_n \leq p_n \). We need to show that it follows that \(a_{n+1} \leq p_{n+1} \)</li>
+<li>We have \[a_{n+1} =  {@expr_lin1@} = ({@expr_lin@}) + {@diffr_lin@} = a_n + {@diffr_lin@} \]</li>
+<li>Now by the induction hypothesis, we have \(a_n \leq p_n \).</li>
+<li>Continuing from above, we get \[a_{n+1} = a_n + {@diffr_lin@}  \leq p_n + {@diffr_lin@} = {@expr_pow@} + {@diffr_lin@} \]</li>
+<li>Note that we have \({@diffr_lin@} \leq {@expr_pow@}\) for all  \(n \geq {@base@}\) because \({@diffr_lin@} \leq {@base_pow_nonsimp@}\).</li>
+<li>We use this information to continue, and we get \[a_{n+1} = {@expr_pow@} + {@diffr_lin@} \leq {@expr_pow@} + {@expr_pow@} = {@expr_pow1@} = p_{n+1} \]</li>
+<li>This concludes the induction step. The correctness of the statement follows by induction.</li>
+</ol>
+<hr>
+<p>Is this proof correct? Select below as appropriate. If the proof is incorrect, in your choice also indicate the number of the <i>first</i> step containing a flawed argument.</p>
+
+<p>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>
+<p>Please add a short note explaining your answer:</p>
+<p>[[input:ans2]] [[validation:ans2]] </p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[expressions: [[4*n+1, 2^(n+1), 3], 
+[6*n-1, 2^(n+1), 4], 
+[7*n+1, 2^(n+1), 4], 
+[8*n-2, 2^(n+1), 4], 
+[6*n-5, 2^(n-0), 5], 
+[8*n+1, 2^(n+1), 5], 
+[5*n+0, 2^(n-1), 6], 
+[7*n-1, 2^(n-0), 6], 
+[8*n-2, 2^(n-0), 6], 
+[4*n-4, 2^(n-2), 7], 
+[7*n-3, 2^(n-1), 7], 
+[3*n-4, 2^(n-3), 8], 
+[4*n-3, 2^(n-3), 8], 
+[5*n+0, 2^(n-3), 9], 
+[7*n-5, 2^(n-3), 9], 
+[8*n+0, 2^(n-3), 10], 
+[8*n-4, 2^(n-3), 10]]
+expression: rand(expressions);
+expr_lin: expression[1];
+expr_pow: expression[2];
+expr_lin1: ev(expr_lin, n=n+1);
+expr_pow1: ev(expr_pow, n=n+1);
+diffr_lin: expand(expr_lin1-expr_lin);
+base: expression[3];
+base_lin: ev(expr_lin, n=base);
+base_pow: ev(expr_pow, n=base);
+base_lin0: ev(expr_lin, n=0);
+base_pow0: ev(expr_pow, n=0);
+simp:false;
+base_pow_nonsimp: ev(expr_pow, n=base);
+list_of_choices: [["0", true, "Yes, the proof is correct"], ["1", false, "No, there is a mistake in step 1"], ["2", false, "No, there is a mistake in step 2"], ["3", false, "No, there is a mistake in step 3"], ["4", false, "No, there is a mistake in step 4"], ["5", false, "No, there is a mistake in step 5"], ["6", false, "No, there is a mistake in step 6"], ["7", false, "No, there is a mistake in step 7"], ["8", false, "No, there is a mistake in step 8"], ["9", false, "No, there is a mistake in step 9"]];]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>Mistakes: [], Substitutions: ['concise_step', 'base_reword']</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>dropdown</type>
+      <tans>list_of_choices</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>notes</type>
+      <tans>asdasdasds</tans>
+      <boxsize>25</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans><![CDATA["0"]]></tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text>Yes, this proof is correct.</text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ALT1_ANS1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text>FEEDBACK_ALT1</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ALT2_ANS1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text>FEEDBACK_ALT2</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>No, this proof in fact is correct.</text>
+        </falsefeedback>
+      </node>
+    </prt>
+  </question>
+</quiz>

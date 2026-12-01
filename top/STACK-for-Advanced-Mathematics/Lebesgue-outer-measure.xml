@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Lebesgue outer measure</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Consider the following statement and its proof.</p>
+<p>Non-negative: Since \(\emptyset\in(a,a)\) for any real number \(a\), it follows that \(0\leq m^{*}(\emptyset)\leq m^{*}((a,a))= l(a,a)=a-a=0\). Thus \(m^{*}(\emptyset)=0\).</p>
+<p>Proof:</p>
+<ol>
+<li>Monotonicity: Let \(A\) and \(B\) be subsets of \(\mathbb{R}\) such that \(A\subseteq B\).</li>
+<li>If \(B\subseteq\cup_{n=1}^{\infty}I_{n}\) where \((I_{n})\) is a sequence of open intervals in \(\mathbb{R}\), then \(A\subseteq\cup_{n=1}^{\infty}I_{n}\).</li>
+<li>Therefore, \(m^{*}(A)\leq\sum_{n=1}^{\infty}l(I_{n})\).</li>
+<li>It follows that \(m^{*}(A)\leq m^{*}(B)\).</li>
+<li>Countable sub-additivity: Let \((A_{n})\) be a sequence of subsets of \(\mathbb{R}\). If \(m^{*}(A_{n})=\infty\) for some \(n\), then \[m^{*}\left(\cup_{n=1}^{\infty}A_{n}\right)\leq\sum_{n=1}^{\infty}m^{*}(A_{n}).\]</li>
+<li>Suppose that \(m^{*}(A_{n})&lt;\infty\) for each \(n\).</li>
+<li>Then given \(\epsilon &gt; 0\), there is a sequence \((I_{nk})_{k}\) of open intervals in \(\mathbb{R}\) such that \(A_{n}\subseteq\cup_{k=1}^{\infty}I_{nk}\),</li>
+<li>By the definition of \(m^{*}(A_{n})\) being an infimum, we have that \[\sum_{k=1}^{\infty}l(I_{nk})\leq m^{*}(A_{n})+\frac{\epsilon}{2^{n}}.\]</li>
+<li>Now since \[\cup_{n=1}^{\infty}A_{n}\subseteq\cup_{n=1}^{\infty}\left(\cup_{k=1}^{\infty}I_{nk}\right),\]</li>
+<li>it follows that by the monotonicity property that \[m^{*}\left(\cup_{n=1}^{\infty}A_{n}\right)\leq\sum_{n=1}^{\infty}\left(\sum_{k=1}^{\infty}l(I_{nk})\right).\]</li>
+<li>Substituting the values in step (9) into step (11) we obtain \[m^{*}\left(\cup_{n=1}^{\infty}A_{n}\right)\leq\sum_{n=1}^{\infty}\left(m^{*}(A_{n})+\frac{\epsilon}{2^{n}}\right)= \sum_{n=1}^{\infty}m^{*}(A_{n})+\epsilon.\]</li>
+<li>Since \(\epsilon&gt;0\) is arbitrary, we have that \[m^{*}\left(\cup_{n=1}^{\infty}A_{n}\right)=\sum_{n=1}^{\infty}m^{*}(A_{n}).\]</li>
+<li>We have proved that \(m^{*}\) is a Lebesgue outer measure.</li>
+</ol>
+<p>Is this proof correct? If yes, enter 0 below. If not, enter the number of the first step containing a flawed argument.</p>
+<p>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>
+<p>Please add a short note explaining your answer:</p>
+<p>[[input:ans2]] [[validation:ans2]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>Substitutions: [2], Mistakes: [6]</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<p>Correct answer, well done.</p>]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<p>Your answer is partially correct.</p>]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<p>Incorrect answer.</p>]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>string</type>
+      <tans><![CDATA["12"]]></tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>notes</type>
+      <tans>asdasdasds</tans>
+      <boxsize>25</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans><![CDATA["12"]]></tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Correct:</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ALT1_ANS1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>FEEDBACK_ALT1</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ALT2_ANS1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>FEEDBACK_ALT2</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Incorrect: You need an inequality here and not an equality. Check the preceeding step.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+  </question>
+</quiz>

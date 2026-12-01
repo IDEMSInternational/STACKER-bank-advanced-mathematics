@@ -1,0 +1,9 @@
+GOAL: The student completes an induction proof that the sum of k for k = 1 to n equals n(n+1)/2.
+DESCRIPTION: The student fills six blanks. In the base case they enter the left side and the right side at n = 1 (both 1) and choose whether P(1) is true. In the induction step they enter the added term n+1, and then, in an equivalence-reasoning box, a chain whose first line is the hypothesis plus the new term and whose last line is the closed form for n+1. Finally they choose whether P(n+1) is true. The chain box is pre-filled with the text "[input the induction hypothesis expression + ?,= input the final expected expression]".
+STRUCTURE: All blanks are shown together. `prt1`, `prt2`, `prt3` and `prt5` each mark one blank. `prt4` marks the added term `ans4` and the chain `ans5`, in three independent checks.
+RANDOMIZATION: None: the values are fixed.
+ANSWER TESTS: `ans1` and `ans2`: 1, any equivalent form. `ans3` and `ans6`: true. `ans4`: n+1, any equivalent form. `ans5`: EquivFirst against the teacher's chain [`sm` + `ta4`, = `taf`], which checks that the steps are valid and that the first line matches the hypothesis plus the new term; then CasEqual on the last line alone against the last line of `ta5`, so the final closed form must be in exactly the teacher's form.
+FEEDBACK: `prt4` gives 0.2 for the added term, 0.4 for a chain that opens correctly, and 0.4 for a last line in the exact target form, each awarded independently. The other PRTs give 1 or 0. No mistake gets its own feedback text. The general feedback is a worked solution ending at (n+1)(n+2)/2.
+KEYWORDS: mathematical induction; sigma notation; arithmetic series; simplifying fractions, induction, sum of integers, triangular numbers, summation, sigma notation, base case, inductive step
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->
